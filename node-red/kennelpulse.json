@@ -1,0 +1,104 @@
+[
+  {
+    "id": "64a1c0c79fb21ab0",
+    "type": "tab",
+    "label": "KennelPulse · Simulation",
+    "disabled": false,
+    "info": "Start one 110-second replay. Set KENNELPULSE_API_URL to the local API base URL to enable delivery."
+  },
+  {
+    "id": "64a1c0c79fb21ab1",
+    "type": "inject",
+    "z": "64a1c0c79fb21ab0",
+    "name": "Start demo",
+    "x": 120,
+    "y": 140,
+    "wires": [
+      [
+        "64a1c0c79fb21ab2"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "payload": "",
+    "payloadType": "date"
+  },
+  {
+    "id": "64a1c0c79fb21ab2",
+    "type": "function",
+    "z": "64a1c0c79fb21ab0",
+    "name": "Luna · Rex · Milo",
+    "x": 350,
+    "y": 140,
+    "wires": [
+      [
+        "64a1c0c79fb21ab3"
+      ],
+      [
+        "64a1c0c79fb21ab4"
+      ]
+    ],
+    "func": "// Each entry is one 5-second tick. Only kennel 12 changes.\nconst steps = [\n    \"quiet\", \"quiet\", \"noise\", \"quiet\", \"quiet\",\n    \"noise\", \"noise\", \"noise\", \"noise\", \"noise\", \"noise\",\n    \"pause\", \"pause\", \"pause\", \"pause\",\n    \"quiet\", \"quiet\", \"heat\", \"heat\", \"heat\", \"heat\", \"quiet\", \"quiet\"\n];\nconst api = env.get(\"KENNELPULSE_API_URL\");\nif (context.get(\"running\")) return;\ncontext.set(\"running\", true);\nlet tick = 0;\nfunction sendTick() {\n    const mode = steps[tick];\n    const observedAt = new Date().toISOString();\n    for (const [kennelId, base] of [[\"11\", 45], [\"12\", 50], [\"13\", 55]]) {\n        const rex = kennelId === \"12\";\n        if (rex && mode === \"pause\") continue;\n        const payload = {\n            version: 1, kennelId, observedAt,\n            temperatureC: rex && mode === \"heat\" ? 31 : 22,\n            noiseDb: rex && mode === \"noise\" ? 70 : base,\n            motion: false\n        };\n        const request = api ? {url: api + \"/api/v1/readings\", payload} : null;\n        node.send([{payload}, request]);\n    }\n    node.status({text: tick * 5 + \" s · \" + mode});\n    tick++;\n    if (tick < steps.length) setTimeout(sendTick, 5000);\n    else {\n        context.set(\"running\", false);\n        node.status({text: \"Complete · 65 readings\"});\n        node.done();\n    }\n}\nsendTick();",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "context.set(\"running\", false);",
+    "finalize": "",
+    "libs": []
+  },
+  {
+    "id": "64a1c0c79fb21ab3",
+    "type": "debug",
+    "z": "64a1c0c79fb21ab0",
+    "name": "Sensor readings",
+    "x": 610,
+    "y": 100,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg"
+  },
+  {
+    "id": "64a1c0c79fb21ab4",
+    "type": "http request",
+    "z": "64a1c0c79fb21ab0",
+    "name": "POST to local API",
+    "x": 610,
+    "y": 200,
+    "wires": [
+      [
+        "64a1c0c79fb21ab5"
+      ]
+    ],
+    "method": "POST",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "persist": false,
+    "headers": []
+  },
+  {
+    "id": "64a1c0c79fb21ab5",
+    "type": "debug",
+    "z": "64a1c0c79fb21ab0",
+    "name": "HTTP status",
+    "x": 850,
+    "y": 200,
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "statusCode",
+    "targetType": "msg"
+  }
+]

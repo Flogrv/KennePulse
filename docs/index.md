@@ -1,6 +1,6 @@
 # Technical follow-up · January 2027
 
-**Can a carer identify and acknowledge one noisy kennel from a phone?** By 29 January, demonstrate the full sequence with three simulated kennels and no cloud or hardware dependency.
+**Can a carer spot Rex’s alert and acknowledge it in React Native?** By 29 January, demonstrate the full sequence with three kennels simulated in Node-RED.
 
 [Software requirements](requirements.md) · [PDF](https://github.com/Flogrv/KennePulse/blob/main/deliverables/KennelPulse_CDC_January_2027.pdf) · [Detailed schedule](roadmap.md)
 
@@ -13,27 +13,27 @@ gantt
     axisFormat %d %b
     tickInterval 1week
     section Preparation
-    1 · Set the sensor data format      :a, 2027-01-04, 2d
-    4 · Write the demo scenarios        :b, 2027-01-04, 2d
-    2 · Simulate three kennels          :c, 2027-01-06, 3d
-    3 · Build the phone dashboard       :d, 2027-01-06, 3d
+    1 · Define the sensor JSON format  :a, 2027-01-04, 2d
+    4 · Write the Node-RED demo sequence  :b, 2027-01-04, 2d
+    2 · Simulate 3 kennels in Node-RED  :c, 2027-01-06, 3d
+    3 · Build the React Native dashboard  :d, 2027-01-06, 3d
     section Live data
-    5 · Save and read sensor data       :e, 2027-01-11, 3d
-    6 · Set the alert rules             :f, 2027-01-11, 3d
-    7 · Show live readings and history  :g, 2027-01-14, 2d
+    5 · Save and read kennel data  :e, 2027-01-11, 3d
+    6 · Calculate Calm, Watch and Alert  :f, 2027-01-11, 3d
+    7 · Show live data and dog history  :g, 2027-01-14, 2d
     section Alerts
-    8 · Save one incident per alert     :h, 2027-01-18, 3d
-    9 · Acknowledge alerts on the phone :i, 2027-01-21, 2d
+    8 · Save one incident per alert  :h, 2027-01-18, 3d
+    9 · Acknowledge alerts in React Native  :i, 2027-01-21, 2d
     section Demo
-    10 · Test and record the demo       :j, 2027-01-25, 5d
+    10 · Record the Node-RED and app demo  :j, 2027-01-25, 5d
     Presentation                        :milestone, k, 2027-01-29, 0d
 ```
 
 | Review | Evidence to show |
 |---|---|
-| 8 Jan | Three independent streams and a phone layout using the same sample data |
+| 8 Jan | Node-RED Debug output and three React Native cards with sample data |
 | 15 Jan | Change noise in kennel 12 and inspect the resulting status and history |
-| 22 Jan | Acknowledge one alert, reload the page and verify it stays acknowledged |
+| 22 Jan | Acknowledge one alert, reopen the app and verify the saved time |
 | 29 Jan | Repeat the [acceptance run](demo.md) twice from a clean start |
 
 ## Decisions for the review

@@ -1,53 +1,31 @@
-# January demo checklist
+# Node-RED and React Native demo
 
-Manual acceptance checklist for the January software-simulated demo (no physical hardware). All checks are intended to be verified on a mobile web viewport.
+Run the Node-RED flow and local API on the laptop. Select a fresh SQLite file for each run. Open the React Native app on a phone on the same private network. Keep the app in the foreground.
 
-## 1. Preconditions & Baseline
-- [ ] Simulation runs in software-only mode with no physical sensor hardware connected.
-- [ ] Mobile web view loads cleanly without horizontal overflow and displays **three kennels**.
-- [ ] **Rex** is assigned to **Kennel 12** and clearly labeled on the kennel card and detail view.
-- [ ] All three kennels start in the **Calm** state with fresh simulated telemetry.
+Before the first reading, check that the app shows Pending. After each run, restart the API with the same SQLite file and confirm the three histories still contain 23, 19 and 23 readings.
 
-## 2. Sustained Noise Escalation (Calm → Watch → Alert)
-- [ ] Brief noise spikes do not immediately trigger an Alert.
-- [ ] Triggering sustained noise in **Kennel 12 (Rex)** transitions its status from **Calm** to **Watch**.
-- [ ] Continuing sustained noise past the alert threshold escalates **Kennel 12 (Rex)** from **Watch** to **Alert**.
+## Eight steps
 
-## 3. In-App Incident Lifecycle (Mobile Web)
-- [ ] Escalating to **Alert** opens **one** in-app incident on mobile web for **Kennel 12 (Rex)** (no duplicate incidents created while noise remains sustained).
-- [ ] Tapping **Acknowledge** on mobile web records the acknowledgement on that incident and prevents re-alerting for the same ongoing event.
-- [ ] Returning noise to baseline triggers automatic recovery, resolving the incident and returning **Kennel 12 (Rex)** to **Calm**.
+Start at 0 seconds. Node-RED sends one JSON object per active kennel every 5 seconds. The phone refreshes every 3 seconds. Luna (11) stays at 45 dB and Milo (13) at 55 dB. All readings use 22 °C and no movement unless shown otherwise.
 
-## 4. Stale Telemetry Handling
-- [ ] Stopping simulated telemetry updates for a kennel marks its telemetry status as **Stale** (distinct from Calm, Watch, and Alert).
-- [ ] Resuming simulated telemetry updates clears the **Stale** indicator and restores live status display.
+| Action | Data for Rex (12) | Result on the next refresh |
+|---|---|---|
+| 1. Start the flow | 0 and 5 s · 50 dB | All three dogs are Calm. |
+| 2. Play one spike | 10 s · 70 dB, then 15 and 20 s · 50 dB | Rex stays Calm. |
+| 3. Sustain the noise | 25, 30, 35 and 40 s · 70 dB | Watch at 30 s, Alert at 40 s for noise. |
+| 4. Tap Acknowledge | 45 and 50 s · 70 dB | The saved time replaces the button. The incident stays open. |
+| 5. Pause only Rex | No sample at 55, 60, 65 or 70 s | At 65 s Rex shows Stale over Alert. The other dogs are current. |
+| 6. Resume after a 25 s gap | 75 and 80 s · 50 dB | Fresh at 75 s, Calm at 80 s. The first incident closes. |
+| 7. Raise the temperature | 85, 90, 95 and 100 s · 31 °C, 50 dB | Watch at 90 s, Alert at 100 s. A new incident opens for heat. |
+| 8. Restore normal temperature | 105 and 110 s · 22 °C, 50 dB | All three dogs are Calm. Both incidents are closed. |
 
-## 5. Kennel Isolation
-- [ ] Sustained noise, **Watch/Alert** escalation, **Acknowledge**, and recovery for **Kennel 12 (Rex)** do not alter the status or create incidents in the other two kennels.
-- [ ] **Stale** telemetry in one kennel does not mark the remaining two kennels as stale.
+## Run sheet
 
-## 6. Reproducible test sequence
+Expect 65 accepted readings per run. Luna and Milo each send 23 and Rex sends 19. Record the flow in Node-RED and the phone screen together. Label the recording **Simulation**.
 
-Use [the demo rules](architecture.md) and wait for each dashboard refresh. Send samples five seconds apart. Keep kennels 11 and 13 quiet throughout.
+| Run | Date and tester | Commit | Readings | Two resolved incidents | Recording |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
 
-| Rex in kennel 12 | Expected result |
-|---|---|
-| 22 °C, 50 dB twice | Calm |
-| 70 dB once, then 50 dB twice | No incident |
-| 70 dB four times | Watch on sample 2, Alert on sample 4 |
-| Acknowledge, reload, send 70 dB twice | Same acknowledged incident |
-| Pause for 16 seconds and wait for refresh | Stale, incident remains open |
-| Resume at 50 dB twice | Fresh, Calm, incident resolved |
-| 31 °C and 50 dB four times | New incident with heat as the reason |
-| 22 °C and 50 dB twice | Calm again |
-
-## 7. Test record
-
-Reset the simulation before each run. Copy this table into [issue #10](https://github.com/Flogrv/KennePulse/issues/10). Attach evidence for each pass and repeat any failed run after a fix.
-
-| Run | Date and tester | Commit | Steps 1–8 | Evidence and failures |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-
-Also check that restarting the service preserves history, duplicate readings leave the last update time unchanged and a failed acknowledgement can be retried.
+The [Python replay](https://github.com/Flogrv/KennePulse/blob/main/kennelpulse/demo.py) is a reference for the sample sequence and rules. The January presentation uses Node-RED and React Native.

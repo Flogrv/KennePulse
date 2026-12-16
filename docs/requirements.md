@@ -4,42 +4,42 @@ January 2027 · Technical follow-up · Epitech Barcelona · TEK04
 
 ## What the carer needs
 
-A carer looking after several kennels needs to know which dog to check first. On 29 January, the team will demonstrate that decision on a phone using three simulated kennels.
+A carer looking after several kennels needs to know which dog to check first. On 29 January, Node-RED will simulate three kennels and a carer will follow them in a React Native app.
 
 ### The demonstration
 
-Rex is in kennel 12. The sound level rises while the two other kennels stay quiet. The carer sees why Rex needs attention, acknowledges the alert and watches the readings return to normal. The same incident stays visible throughout.
+Rex is in kennel 12. The sound level rises while the two other kennels stay quiet. The carer sees why Rex needs attention, acknowledges the alert and watches the readings return to normal. The incident stays open until two normal readings arrive.
 
 ### People and scope
 
 | Role | What they can do |
 |---|---|
 | Carer | Read all three kennels, inspect one history and acknowledge an incident. |
-| Demo operator | Start, pause and reset the simulation. Change one kennel at a time. |
+| Demo operator | Start the Node-RED flow and follow the readings in Debug. |
 | Reviewer | Replay the same inputs and compare the results with the acceptance tests. |
 
 ### January scope
 
-The team will run the demo on a laptop and a phone over a private network. All data is fictional. A single-dog owner preview and a local MQTT test are optional. Physical sensors, AWS deployment, background notifications and real animal trials come later.
+Node-RED and the local API run on a laptop. The phone connects over a private network and opens the kennel list directly. All dogs and readings are fictional. Physical sensors, AWS and real animal trials come later.
 
 ## What the software must do
 
-The carer keeps the web page open on a phone. Each check below must pass using simulated data.
+The carer keeps the React Native app open. Node-RED supplies the readings for the entire demonstration.
 
 | ID | Requirement | Acceptance check |
 |---|---|---|
-| R1 | Simulate three kennels | Send temperature, noise and motion every 5 seconds. Changing kennel 12 leaves 11 and 13 running normally. |
-| R2 | Show the current readings | Each card shows the dog, kennel, status in words, readings and update time. At 375 px wide the page fits without sideways scrolling. |
-| R3 | Keep a short history | Show the latest 60 readings per kennel, or all available if fewer. Keep them in time order across a service restart. |
+| R1 | Simulate three kennels | Node-RED sends temperature, noise and motion every 5 seconds. One run sends 23 readings for Luna, 19 for Rex and 23 for Milo. |
+| R2 | Show the current readings | Each card shows the dog, kennel, status in words, readings and update time. The list refreshes every 3 seconds. |
+| R3 | Keep a short history | Tap a card to see up to 60 readings for that dog. Keep them in time order across a service restart. |
 | R4 | Explain each warning | Show Calm, Watch or Alert and identify noise or heat as the cause. A single spike cannot open an incident. |
-| R5 | Acknowledge an alert | Show one incident with its opening time. Save the first acknowledgement time, keep it after reload and allow a retry if saving fails. |
-| R6 | Show missing data | Separate a silent kennel from an unreachable server. A gap cannot resolve an incident or make a dog appear Calm. |
+| R5 | Acknowledge an alert | Show one incident with its opening time. Tap Acknowledge. The first saved time remains visible after reopening the app. |
+| R6 | Show missing data | After 15 seconds without readings, show Stale above the previous status. Keep any open incident visible. |
 
 ### Example on the phone
 
 **Kennel 12 · Rex · Alert**<br>
 Noise 70 dB · Temperature 22 °C · No movement<br>
-Opened 10:00:15 UTC · Acknowledge
+Opened 10:00:40 UTC · Acknowledge
 
 Once the carer taps Acknowledge, the saved time replaces the button. The alert stays on screen until two normal readings arrive. The phone receives no background push notification.
 
@@ -49,7 +49,7 @@ R1 covers issues #1, #2 and #4. R2 and R3 cover #3, #5 and #7. R4 covers #6. R5 
 
 ## How readings become alerts
 
-A simulator and a small web service run on one laptop. The service stores readings and incidents in SQLite. The phone requests an update every 3 seconds over the same private network.
+Node-RED sends JSON to a local HTTP API. The API applies the Python rules and stores readings and incidents in SQLite. React Native displays the results.
 
 ### Test data
 
@@ -69,64 +69,64 @@ A reading counts as abnormal when noise reaches 15 dB above the dog's reference 
 | Two consecutive abnormal readings | Show Watch and the reason. |
 | Four consecutive abnormal readings | Show Alert. Open one incident and keep its ID while the alert continues. |
 | Two consecutive normal readings | Return to Calm and close any open incident. A new alert gets a new ID. |
-| No accepted data for 15 seconds | Show Stale over the last state. Reset the counters and preserve any open incident. |
-| Phone cannot reach the service | Show Disconnected across the page. Resume updates when the service returns. |
+| No data received for 15 seconds | Show Stale over the last state. Reset the counters and preserve any open incident. |
+| Carer taps Acknowledge | Save the time once. Only two normal readings close the incident. |
 
 ### Data quality and privacy
 
-Reject invalid readings. Ignore duplicates and older timestamps without resetting the 15-second timer. Record sound level only. Keep the demo on the private network with no recordings, owner details or real animal data.
+Order readings by measurement time. Use server reception time to determine freshness. Store sound levels only, with no audio, owner details or real animal data.
 
 ## January delivery plan
 
-Dates are inclusive. The proposed leads can work in parallel where the Needs column shows a dash or the required tasks are complete.
+Dates are inclusive. Each task number links to its action, data and expected result on GitHub.
 
 | Dates | Task | Proposed lead | Needs |
 |---|---|---|---|
-| 4–5 Jan | [#1 Set the sensor data format](https://github.com/Flogrv/KennePulse/issues/1) | Florian | — |
-| 4–5 Jan | [#4 Write the demo scenarios](https://github.com/Flogrv/KennePulse/issues/4) | Theo | — |
-| 6–8 Jan | [#2 Simulate three kennels](https://github.com/Flogrv/KennePulse/issues/2) | Mattis | #1 |
-| 6–8 Jan | [#3 Build the phone dashboard](https://github.com/Flogrv/KennePulse/issues/3) | Yanis | #1 |
-| 11–13 Jan | [#5 Save and read sensor data](https://github.com/Flogrv/KennePulse/issues/5) | Florian | #1, #2 |
-| 11–13 Jan | [#6 Set the alert rules](https://github.com/Flogrv/KennePulse/issues/6) | Gabriel | #1, #4 |
-| 14–15 Jan | [#7 Show live readings and history](https://github.com/Flogrv/KennePulse/issues/7) | Yanis + Florian | #3, #5, #6 |
+| 4–5 Jan | [#1 Define the sensor JSON format](https://github.com/Flogrv/KennePulse/issues/1) | Florian | — |
+| 4–5 Jan | [#4 Write the Node-RED demo sequence](https://github.com/Flogrv/KennePulse/issues/4) | Theo | — |
+| 6–8 Jan | [#2 Simulate 3 kennels in Node-RED](https://github.com/Flogrv/KennePulse/issues/2) | Mattis | #1, #4 |
+| 6–8 Jan | [#3 Build the React Native dashboard](https://github.com/Flogrv/KennePulse/issues/3) | Yanis | #1 |
+| 11–13 Jan | [#5 Save and read kennel data](https://github.com/Flogrv/KennePulse/issues/5) | Florian | #1, #2 |
+| 11–13 Jan | [#6 Calculate Calm, Watch and Alert](https://github.com/Flogrv/KennePulse/issues/6) | Gabriel | #1, #4 |
+| 14–15 Jan | [#7 Show live data and dog history](https://github.com/Flogrv/KennePulse/issues/7) | Yanis + Florian | #3, #5, #6 |
 | 18–20 Jan | [#8 Save one incident per alert](https://github.com/Flogrv/KennePulse/issues/8) | Gabriel + Florian | #5, #6 |
-| 21–22 Jan | [#9 Acknowledge alerts on the phone](https://github.com/Flogrv/KennePulse/issues/9) | Yanis | #7, #8 |
-| 25–29 Jan | [#10 Test and record the demo](https://github.com/Flogrv/KennePulse/issues/10) | Theo + team | #2, #7, #9 |
+| 21–22 Jan | [#9 Acknowledge alerts in React Native](https://github.com/Flogrv/KennePulse/issues/9) | Yanis | #7, #8 |
+| 25–29 Jan | [#10 Record the Node-RED and app demo](https://github.com/Flogrv/KennePulse/issues/10) | Theo + team | #2, #7, #9 |
 
 ### Final rehearsal
 
-**25–26 Jan** · Start from a clean checkout. Run the checklist on a laptop and phone.<br>
-**27–28 Jan** · Fix failures and repeat the tests until two full runs pass.<br>
+**25–26 Jan** · Open the app and start Node-RED with a fresh API database.<br>
+**27–28 Jan** · Complete two runs and save the results.<br>
 **29 Jan** · Present the demo and hand over a two-minute recording labelled Simulation.
 
 ### Optional work
 
 | Dates | Task | Proposed lead | Needs |
 |---|---|---|---|
-| 28–29 Jan | [#11 Show one dog to its owner](https://github.com/Flogrv/KennePulse/issues/11) | Yanis | #9 |
-| 28–29 Jan | [#12 Send readings over MQTT](https://github.com/Flogrv/KennePulse/issues/12) | Florian + Mattis | #5, #8 |
+| 28–29 Jan | [#11 Show Rex to his owner](https://github.com/Flogrv/KennePulse/issues/11) | Yanis | #7 |
+| 28–29 Jan | [#12 Compare MQTT and HTTP readings](https://github.com/Flogrv/KennePulse/issues/12) | Florian + Mattis | #5, #8 |
 
-Only start optional work after the first successful rehearsal. If the live dashboard slips past 15 January, drop both extras and keep a plain history list.
+Only start optional work after the first successful rehearsal.
 
 ## Acceptance test
 
-Start with the three kennels at 22 °C and their usual noise levels. Keep Luna and Milo quiet. Change Rex only, one reading every 5 seconds. Wait for the next phone refresh before checking each result.
+Start the Node-RED flow with all three dogs at 22 °C. Only Rex changes. Each step uses the same 5-second clock. Check results on the next app refresh.
 
 | Step | Action in kennel 12 | Pass condition |
 |---|---|---|
 | 01 | Send two normal readings. | All three cards show Calm with current data. |
 | 02 | Send 70 dB once, then 50 dB twice. | No incident opens. |
 | 03 | Send 70 dB four times. | Watch on reading 2. Alert on reading 4 with noise as the reason. |
-| 04 | Acknowledge, reload and send two more high readings. | One incident remains with the same ID and acknowledgement time. |
-| 05 | Pause Rex for 16 seconds. | Rex shows Stale. His incident stays open. Luna and Milo stay current. |
+| 04 | Tap Acknowledge. Send two more high readings. | One incident remains with the same ID and acknowledgement time. |
+| 05 | Pause Rex for 25 seconds. | Rex shows Stale. His incident stays open. Luna and Milo stay current. |
 | 06 | Resume at 50 dB twice. | The first reading clears Stale. The second restores Calm and closes the incident. |
 | 07 | Send 31 °C and 50 dB four times. | A different incident opens for heat. |
 | 08 | Return to 22 °C and 50 dB twice. | All three kennels show Calm. No open incidents remain. |
 
 ### Release decision
 
-Run all eight steps twice from a reset. Record the commit, date, tester, results and any failure for each run. Include the phone screenshots, restart test and evidence that duplicate readings do not change the result. A failed core check blocks sign-off.
+Run all eight steps twice from fresh databases. Record the commit, date and tester. Each run must produce 65 readings and two resolved incidents for Rex. Luna and Milo stay Calm throughout.
 
 ### What the reviewer receives
 
-The tested code, setup and reset instructions, two passing test records and a two-minute simulation video. The original video script still requires separate footage of a working physical prototype.
+The code, Node-RED flow, setup instructions, both run sheets and a two-minute recording showing the flow and React Native app. The original video script still requires separate footage of a working physical prototype.
