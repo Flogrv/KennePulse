@@ -4,26 +4,52 @@
 
 [GitHub milestone](https://github.com/Flogrv/KennePulse/milestone/1) · [Architecture](architecture.md) · [Acceptance checklist](demo.md)
 
-Proposed leads coordinate each issue. Start UI and scoring against fixtures while ingestion is built. Only the first ten issues count towards demo readiness.
+Dates are inclusive. Start #1 and #4 together. The simulator can write to a local log and the dashboard can use sample data until the API is ready.
 
-| Week | Deliverable | Proposed lead | Depends on |
-|---|---|---|---|
-| 4–8 Jan | [#1 Define telemetry and API fixtures](https://github.com/Flogrv/KennePulse/issues/1) | Florian | Start here |
-| 4–8 Jan | [#2 Simulate three independent kennels](https://github.com/Flogrv/KennePulse/issues/2) | Mattis | #1 |
-| 4–8 Jan | [#3 Build the mobile kennel overview from fixtures](https://github.com/Flogrv/KennePulse/issues/3) | Yanis | #1 |
-| 4–8 Jan | [#4 Prepare the demo data and acceptance scenarios](https://github.com/Flogrv/KennePulse/issues/4) | Theo | Start here |
-| 11–15 Jan | [#5 Ingest and persist simulated readings locally](https://github.com/Flogrv/KennePulse/issues/5) | Florian | #1, #2 |
-| 11–15 Jan | [#6 Implement explainable Calm, Watch and Alert rules](https://github.com/Flogrv/KennePulse/issues/6) | Gabriel | #1, #4 |
-| 11–15 Jan | [#7 Connect the live dashboard and history](https://github.com/Flogrv/KennePulse/issues/7) | Yanis + Florian | #3, #5, #6 |
-| 18–22 Jan | [#8 Track a single incident through recovery](https://github.com/Flogrv/KennePulse/issues/8) | Gabriel + Florian | #5, #6 |
-| 18–22 Jan | [#9 Show and acknowledge incidents on mobile web](https://github.com/Flogrv/KennePulse/issues/9) | Yanis | #7, #8 |
-| 25–29 Jan | [#10 Rehearse and release the offline demo](https://github.com/Flogrv/KennePulse/issues/10) | Theo + team | #2, #7, #9 |
-| 25–29 Jan | [#11 Stretch · Add a read-only owner preview](https://github.com/Flogrv/KennePulse/issues/11) | Yanis | #9 |
-| 25–29 Jan | [#12 Stretch · Replay telemetry over local MQTT](https://github.com/Flogrv/KennePulse/issues/12) | Florian + Mattis | #5, #8 |
+[Project roadmap](https://github.com/users/Flogrv/projects/1/views/1) · [Board](https://github.com/users/Flogrv/projects/1/views/2) · [Delivery plan](https://github.com/users/Flogrv/projects/1/views/3) (project access required)
+
+## 8 Jan · Show three kennels on a phone
+
+| Dates | Task | Proposed lead | Needs | Evidence |
+|---|---|---|---|---|
+| 4–5 Jan | [#1 Set the sensor data format](https://github.com/Flogrv/KennePulse/issues/1) | Florian | — | Share the sample files and passing test output. |
+| 4–5 Jan | [#4 Write the demo scenarios](https://github.com/Flogrv/KennePulse/issues/4) | Theo | — | Share the scenario table and expected results. |
+| 6–8 Jan | [#2 Simulate three kennels](https://github.com/Flogrv/KennePulse/issues/2) | Mattis | #1 | Show a log with all three kennels and a pause affecting only Rex. |
+| 6–8 Jan | [#3 Build the phone dashboard](https://github.com/Flogrv/KennePulse/issues/3) | Yanis | #1 | Attach phone screenshots of the normal and disconnected views. |
+
+## 15 Jan · Show live data and explain a change
+
+| Dates | Task | Proposed lead | Needs | Evidence |
+|---|---|---|---|---|
+| 11–13 Jan | [#5 Save and read sensor data](https://github.com/Flogrv/KennePulse/issues/5) | Florian | #1, #2 | Show the same history before and after restart and the result of a duplicate submission. |
+| 11–13 Jan | [#6 Set the alert rules](https://github.com/Flogrv/KennePulse/issues/6) | Gabriel | #1, #4 | Share tests for noise, heat, recovery and missing data. |
+| 14–15 Jan | [#7 Show live readings and history](https://github.com/Flogrv/KennePulse/issues/7) | Yanis + Florian | #3, #5, #6 | Show Rex changing state while the other two dogs remain Calm. |
+
+## 22 Jan · Acknowledge one alert and reload the page
+
+| Dates | Task | Proposed lead | Needs | Evidence |
+|---|---|---|---|---|
+| 18–20 Jan | [#8 Save one incident per alert](https://github.com/Flogrv/KennePulse/issues/8) | Gabriel + Florian | #5, #6 | Show a test covering repeated noise, a retry, a pause, recovery and a second incident. |
+| 21–22 Jan | [#9 Acknowledge alerts on the phone](https://github.com/Flogrv/KennePulse/issues/9) | Yanis | #7, #8 | Record a phone walkthrough from Alert to acknowledgement and recovery. |
+
+## 29 Jan · Run the full demo twice
+
+| Dates | Task | Proposed lead | Needs | Evidence |
+|---|---|---|---|---|
+| 25–29 Jan | [#10 Test and record the demo](https://github.com/Flogrv/KennePulse/issues/10) | Theo + team | #2, #7, #9 | Attach the run notes, both test results and the video link. |
+
+**25–26 Jan** — Install from a clean checkout and run the [checklist](demo.md). **27–28 Jan** — Fix failures and repeat until two runs pass. **29 Jan** — Present the tested version and the two-minute recording labelled Simulation.
+
+## Optional work
+
+| Dates | Task | Proposed lead | Needs | Evidence |
+|---|---|---|---|---|
+| 28–29 Jan | [#11 Show one dog to its owner](https://github.com/Flogrv/KennePulse/issues/11) | Yanis | #9 | Show the owner screen and its response for Rex. |
+| 28–29 Jan | [#12 Send readings over MQTT](https://github.com/Flogrv/KennePulse/issues/12) | Florian + Mattis | #5, #8 | Share the two matching test logs. |
 
 ## Working agreement
 
-Start with #1 and #4 in parallel. Use the same fixtures for the simulator, scoring tests and UI. Each issue closes after review with a test result or screenshot demonstrating its acceptance criteria. GitHub issues carry current status. The dates above are targets.
+Start with #1 and #4 in parallel. Use the same sample readings for the simulator, scoring tests and UI. Each issue closes after review with a test result or screenshot demonstrating its acceptance criteria. GitHub issues carry current status. The dates above are targets.
 
 Reserve the final week for integration fixes and rehearsal. Only attempt #11 or #12 after the first successful full rehearsal. Neither blocks the demo.
 

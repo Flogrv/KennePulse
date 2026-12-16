@@ -1,0 +1,215 @@
+% !TeX program = xelatex
+% Compile twice from this directory. The fonts and their licences are in fonts/.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm,top=15mm,bottom=22mm]{geometry}
+\usepackage{fontspec}
+\usepackage[table]{xcolor}
+\usepackage{tikz,tabularx,booktabs,ragged2e}
+\usepackage[hidelinks,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={KennelPulse — Software requirements, January 2027},
+  pdfsubject={Cahier des charges · Epitech Barcelona · TEK04},pdfauthor={KennelPulse}}
+\setmainfont[Path=fonts/,BoldFont=nunito-700.ttf]{nunito-400.ttf}
+\newfontfamily\display[Path=fonts/]{fredoka-600.ttf}
+\definecolor{pine}{HTML}{1D2B24}
+\definecolor{ink}{HTML}{1C382C}
+\definecolor{leaf}{HTML}{27674F}
+\definecolor{sage}{HTML}{B9C9BF}
+\definecolor{paper}{HTML}{FCFCF8}
+\definecolor{sun}{HTML}{FFC443}
+\definecolor{mist}{HTML}{EAF1EB}
+\definecolor{muted}{HTML}{516859}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{4.5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\newcommand{\smallcap}[1]{{\bfseries\fontsize{8.4}{10}\selectfont\addfontfeatures{LetterSpace=11}#1}}
+\newcommand{\brand}{%
+ \begin{tikzpicture}[baseline=1.3mm,x=1mm,y=1mm]
+  \fill[sun,rounded corners=1.7mm] (0,0) rectangle (7,7);
+  \draw[pine,line width=1.5pt,line cap=round,line join=round]
+   (1.1,3.5)--(2.4,3.5)--(2.95,5.25)--(3.75,1.8)--(4.4,4.1)--(4.85,3.5)--(5.95,3.5);
+ \end{tikzpicture}\hspace{2mm}{\display\fontsize{16}{18}\selectfont KennelPulse}}
+\newcommand{\running}[1]{%
+ \brand\hfill\smallcap{TEK04\quad /\quad EPITECH BARCELONA}\par
+ \vspace{4mm}{\color{#1}\hrule height .45pt}
+ \begin{tikzpicture}[remember picture,overlay]
+  \coordinate (L) at ([xshift=18mm,yshift=19mm]current page.south west);
+  \coordinate (R) at ([xshift=-18mm,yshift=19mm]current page.south east);
+  \draw[#1,line width=.45pt] (L)--(R);
+  \node[anchor=north west,inner sep=0pt,font=\small] at ([yshift=-3mm]L)
+   {Software requirements\enspace /\enspace v1.0\enspace /\enspace 16 Dec 2026};
+  \node[anchor=north east,inner sep=0pt,font=\bfseries\small] at ([yshift=-3mm]R)
+   {0\thepage\quad /\quad 05};
+ \end{tikzpicture}\par}
+\newcommand{\chapterpage}[3]{%
+ \clearpage\pagecolor{paper}\color{ink}\arrayrulecolor{sage}
+ \pdfbookmark[0]{#3}{sec#1}\running{sage}\vspace{6mm}
+ {\color{leaf}\smallcap{#1\quad /\quad #2}}\par\vspace{2mm}
+ {\display\fontsize{27}{31}\selectfont #3\par}\vspace{3mm}}
+\newcommand{\sub}[1]{\par\vspace{6mm}{\display\fontsize{15.5}{18}\selectfont #1\par}\vspace{2mm}}
+\newcommand{\lead}[1]{{\fontsize{12}{16}\selectfont #1\par}}
+\newcommand{\issue}[2]{\href{https://github.com/Flogrv/KennePulse/issues/#1}{\textcolor{leaf}{\textbf{\##1}\enspace #2}}}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{B}[1]{>{\bfseries\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\thd}[1]{\textcolor{white}{\small\bfseries #1}}
+\newcommand{\rowend}{\tabularnewline\midrule[.45pt]}
+\newcommand{\gridstyle}{\fontsize{10.5}{13.5}\selectfont
+ \setlength{\aboverulesep}{2.7mm}\setlength{\belowrulesep}{2.7mm}}
+\newcommand{\compact}{\gridstyle\setlength{\aboverulesep}{1.8mm}\setlength{\belowrulesep}{1.8mm}}
+\newcommand{\stripe}{\rowcolor{ink}\rule[-2.8mm]{0pt}{8.5mm}}
+\begin{document}
+\RaggedRight
+\pagecolor{pine}\color{paper}
+\pdfbookmark[0]{January prototype}{intro}
+\running{muted}
+\vspace{10mm}
+\smallcap{JANUARY 2027\quad /\quad TECHNICAL FOLLOW-UP}\par\vspace{2mm}
+{\display\fontsize{37}{41}\selectfont\color{sun}Software requirements\par}
+\vspace{4mm}
+\lead{A carer looking after several kennels needs to know which dog to check first. On 29 January, the team will demonstrate that decision on a phone using three simulated kennels.}
+
+\par\vspace{2mm}\sub{\color{sun}Kennel 12\enspace /\enspace Rex}
+The sound level rises in Rex’s kennel while the two other dogs stay quiet.
+The carer sees why Rex needs attention, acknowledges the alert and watches
+the readings return to normal. The same incident stays visible throughout.
+
+% Readings at 5-second intervals. Flags at 10, 15, 20, 25 and 30 seconds.
+\vspace{9mm}
+\begin{tikzpicture}[x=17mm,y=1mm,font=\small]
+ \foreach \y/\v in {0/50,20/70}{
+  \draw[muted] (0,\y)--(9,\y);
+  \node[anchor=east,text=sage] at (-.12,\y){\v\ dB};}
+ \draw[sage,dash pattern=on 3pt off 3pt] (0,15)--(9,15);
+ \node[anchor=east,text=sage] at (-.12,15){65 dB};
+ \draw[sun,line width=1.6pt,line join=round]
+  (0,0)--(1,0)--(2,20)--(6,20)--(7,0)--(9,0);
+ \foreach \x/\y/\s in {0/0/0,1/0/5,2/20/10,3/20/15,4/20/20,5/20/25,6/20/30,7/0/35,8/0/40,9/0/45}{
+  \filldraw[fill=sun,draw=pine] (\x,\y) circle[radius=3.1pt];
+  \node[text=sage] at (\x,-5){\s\,s};}
+ \foreach \x/\y/\state/\shade in {1/0/Calm/paper,3/20/Watch/sun,5/20/Alert/sun,8/0/Calm/paper}{
+  \draw[sage,thin] (\x,\y+2)--(\x,26);
+  \node[text=\shade,font=\bfseries\small] at (\x,29){\state};}
+\end{tikzpicture}\par
+{\small\color{sage}Simulated noise over 45 seconds. Each dot is a reading. The dashed line marks Rex’s 65 dB threshold.\par}
+\par\vspace{2mm}\sub{\color{sun}Who uses the demo}
+{\compact\arrayrulecolor{muted}
+\begin{tabularx}{\linewidth}{@{}B{34mm}Y@{}}
+Carer & Check all three dogs, inspect one history and acknowledge an incident.\rowend
+Demo operator & Start, pause and reset the simulation. Change one kennel at a time.\rowend
+Reviewer & Replay the same inputs and compare results with the acceptance tests.\rowend
+\end{tabularx}\par}
+\par\vspace{2mm}\sub{\color{sun}January scope}
+The demo runs on a laptop and a phone over a private network. All data is fictional.
+A single-dog owner preview and a local MQTT test are optional. Physical sensors,
+AWS deployment, background notifications and real animal trials come later.
+% Remaining pages
+\chapterpage{01}{FUNCTIONAL REQUIREMENTS}{What the software must do}
+\lead{The carer keeps the web page open on a phone. Each check below must pass using simulated data.}
+
+\par\vspace{3mm}{\gridstyle
+\begin{tabularx}{\linewidth}{B{9mm}B{40mm}Y}
+\stripe \thd{ID} & \thd{Requirement} & \thd{Acceptance check}\tabularnewline\noalign{\vskip 1.8mm}
+R1 & Simulate three kennels & Send temperature, noise and motion every 5 seconds. Changing kennel 12 leaves 11 and 13 running normally.\rowend
+R2 & Show the current readings & Each card shows the dog, kennel, status in words, readings and update time. At 375 px wide the page fits without sideways scrolling.\rowend
+R3 & Keep a short history & Show the latest 60 readings per kennel, or all available if fewer. Keep them in time order across a service restart.\rowend
+R4 & Explain each warning & Show Calm, Watch or Alert and identify noise or heat as the cause. A single spike cannot open an incident.\rowend
+R5 & Acknowledge an alert & Show one incident with its opening time. Save the first acknowledgement time, keep it after reload and allow a retry if saving fails.\rowend
+R6 & Show missing data & Separate a silent kennel from an unreachable server. A gap cannot resolve an incident or make a dog appear Calm.\rowend
+\end{tabularx}\par}
+
+\sub{Example on the phone}
+{\setlength{\fboxsep}{3mm}\colorbox{mist}{\parbox{\dimexpr\linewidth-6mm}{\textbf{Kennel 12 · Rex · Alert}\\
+Noise 70~dB · Temperature 22~°C · No movement\\
+Opened 10:00:15 UTC · Acknowledge}}\par}
+\par\vspace{1.5mm}Once the carer taps Acknowledge, the saved time replaces the button. The alert stays on screen until two normal readings arrive. The phone receives no background push notification.
+
+\sub{Coverage}
+\par\vspace{1.5mm}R1 covers issues \#1, \#2 and \#4. R2 and R3 cover \#3, \#5 and \#7. R4 covers \#6. R5 covers \#8 and \#9. R6 covers \#6, \#7 and \#8. Issue \#10 verifies all six requirements.
+\chapterpage{02}{SYSTEM BEHAVIOUR}{How readings become alerts}
+\lead{A simulator and a small web service run on one laptop. The service stores readings and incidents in SQLite. The phone requests an update every 3 seconds over the same private network.}
+
+\sub{Test data}
+
+\par\vspace{3mm}{\compact
+\begin{tabularx}{\linewidth}{B{29mm}P{29mm}P{40mm}Y}
+\stripe \thd{Kennel} & \thd{Dog} & \thd{Usual noise} & \thd{Noise flag starts at}\tabularnewline\noalign{\vskip 1.8mm}
+11 & Luna & 45~dB & 60~dB\rowend
+12 & Rex & 50~dB & 65~dB\rowend
+13 & Milo & 55~dB & 70~dB\rowend
+\end{tabularx}\par}
+\par\vspace{1.5mm}A reading counts as abnormal when noise reaches 15~dB above the dog's reference or temperature reaches 30~°C. Motion is displayed only. These values are invented for testing and have no clinical validation.
+
+\sub{Decision rules}
+
+\par\vspace{3mm}{\compact
+\begin{tabularx}{\linewidth}{B{55mm}Y}
+\stripe \thd{Input} & \thd{Expected behaviour}\tabularnewline\noalign{\vskip 1.8mm}
+No reading yet & Show Pending. Start at Calm with the first normal reading.\rowend
+Two consecutive abnormal readings & Show Watch and the reason.\rowend
+Four consecutive abnormal readings & Show Alert. Open one incident and keep its ID while the alert continues.\rowend
+Two consecutive normal readings & Return to Calm and close any open incident. A new alert gets a new ID.\rowend
+No accepted data for 15 seconds & Show Stale over the last state. Reset the counters and preserve any open incident.\rowend
+Phone cannot reach the service & Show Disconnected across the page. Resume updates when the service returns.\rowend
+\end{tabularx}\par}
+
+\sub{Data quality and privacy}
+\par\vspace{1.5mm}Reject invalid readings. Ignore duplicates and older timestamps without resetting the 15-second timer. Record sound level only. Keep the demo on the private network with no recordings, owner details or real animal data.
+\chapterpage{03}{ROADMAP}{January delivery plan}
+\lead{Dates are inclusive. The proposed leads can work in parallel where the Needs column shows a dash or the required tasks are complete.}
+
+\par\vspace{3mm}{\compact
+\begin{tabularx}{\linewidth}{B{24mm}YP{36mm}P{25mm}}
+\stripe \thd{Dates} & \thd{Task} & \thd{Proposed lead} & \thd{Needs}\tabularnewline\noalign{\vskip 1.8mm}
+4–5 Jan & \issue{1}{Set the sensor data format} & Florian & —\rowend
+4–5 Jan & \issue{4}{Write the demo scenarios} & Theo & —\rowend
+6–8 Jan & \issue{2}{Simulate three kennels} & Mattis & \#1\rowend
+6–8 Jan & \issue{3}{Build the phone dashboard} & Yanis & \#1\rowend
+11–13 Jan & \issue{5}{Save and read sensor data} & Florian & \#1, \#2\rowend
+11–13 Jan & \issue{6}{Set the alert rules} & Gabriel & \#1, \#4\rowend
+14–15 Jan & \issue{7}{Show live readings and history} & Yanis + Florian & \#3, \#5, \#6\rowend
+18–20 Jan & \issue{8}{Save one incident per alert} & Gabriel + Florian & \#5, \#6\rowend
+21–22 Jan & \issue{9}{Acknowledge alerts on the phone} & Yanis & \#7, \#8\rowend
+25–29 Jan & \issue{10}{Test and record the demo} & Theo + team & \#2, \#7, \#9\rowend
+\end{tabularx}\par}
+
+\sub{Final rehearsal}
+\par\vspace{1.5mm}\textbf{25–26 Jan} · Start from a clean checkout. Run the checklist on a laptop and phone.\\
+\textbf{27–28 Jan} · Fix failures and repeat the tests until two full runs pass.\\
+\textbf{29 Jan} · Present the demo and hand over a two-minute recording labelled Simulation.
+
+\sub{Optional work}
+
+\par\vspace{3mm}{\compact
+\begin{tabularx}{\linewidth}{B{24mm}YP{36mm}P{25mm}}
+\stripe \thd{Dates} & \thd{Task} & \thd{Proposed lead} & \thd{Needs}\tabularnewline\noalign{\vskip 1.8mm}
+28–29 Jan & \issue{11}{Show one dog to its owner} & Yanis & \#9\rowend
+28–29 Jan & \issue{12}{Send readings over MQTT} & Florian + Mattis & \#5, \#8\rowend
+\end{tabularx}\par}
+\par\vspace{1.5mm}Only start optional work after the first successful rehearsal. If the live dashboard slips past 15 January, drop both extras and keep a plain history list.
+\chapterpage{04}{SIGN-OFF}{Acceptance test}
+\lead{Start with the three kennels at 22~°C and their usual noise levels. Keep Luna and Milo quiet. Change Rex only, one reading every 5 seconds. Wait for the next phone refresh before checking each result.}
+
+\par\vspace{3mm}{\gridstyle
+\begin{tabularx}{\linewidth}{B{12mm}P{60mm}Y}
+\stripe \thd{Step} & \thd{Action in kennel 12} & \thd{Pass condition}\tabularnewline\noalign{\vskip 1.8mm}
+01 & Send two normal readings. & All three cards show Calm with current data.\rowend
+02 & Send 70~dB once, then 50~dB twice. & No incident opens.\rowend
+03 & Send 70~dB four times. & Watch on reading 2. Alert on reading 4 with noise as the reason.\rowend
+04 & Acknowledge, reload and send two more high readings. & One incident remains with the same ID and acknowledgement time.\rowend
+05 & Pause Rex for 16 seconds. & Rex shows Stale. His incident stays open. Luna and Milo stay current.\rowend
+06 & Resume at 50~dB twice. & The first reading clears Stale. The second restores Calm and closes the incident.\rowend
+07 & Send 31~°C and 50~dB four times. & A different incident opens for heat.\rowend
+08 & Return to 22~°C and 50~dB twice. & All three kennels show Calm. No open incidents remain.\rowend
+\end{tabularx}\par}
+
+\sub{Release decision}
+\par\vspace{1.5mm}Run all eight steps twice from a reset. Record the commit, date, tester, results and any failure for each run. Include the phone screenshots, restart test and evidence that duplicate readings do not change the result. A failed core check blocks sign-off.
+
+\sub{What the reviewer receives}
+\par\vspace{1.5mm}The tested code, setup and reset instructions, two passing test records and a two-minute simulation video. The original video script still requires separate footage of a working physical prototype.
+\end{document}

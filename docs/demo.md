@@ -1,4 +1,4 @@
-# KennelPulse — January Simulated Demo Acceptance Checklist
+# January demo checklist
 
 Manual acceptance checklist for the January software-simulated demo (no physical hardware). All checks are intended to be verified on a mobile web viewport.
 
@@ -9,7 +9,7 @@ Manual acceptance checklist for the January software-simulated demo (no physical
 - [ ] All three kennels start in the **Calm** state with fresh simulated telemetry.
 
 ## 2. Sustained Noise Escalation (Calm → Watch → Alert)
-- [ ] Brief/transient noise spikes do not immediately trigger an Alert.
+- [ ] Brief noise spikes do not immediately trigger an Alert.
 - [ ] Triggering sustained noise in **Kennel 12 (Rex)** transitions its status from **Calm** to **Watch**.
 - [ ] Continuing sustained noise past the alert threshold escalates **Kennel 12 (Rex)** from **Watch** to **Alert**.
 
@@ -23,7 +23,7 @@ Manual acceptance checklist for the January software-simulated demo (no physical
 - [ ] Resuming simulated telemetry updates clears the **Stale** indicator and restores live status display.
 
 ## 5. Kennel Isolation
-- [ ] Sustained noise, **Watch/Alert** escalation, **Acknowledge**, and **Recover** for **Kennel 12 (Rex)** do not alter the status or create incidents in the other two kennels.
+- [ ] Sustained noise, **Watch/Alert** escalation, **Acknowledge**, and recovery for **Kennel 12 (Rex)** do not alter the status or create incidents in the other two kennels.
 - [ ] **Stale** telemetry in one kennel does not mark the remaining two kennels as stale.
 
 ## 6. Reproducible test sequence
@@ -40,3 +40,14 @@ Use [the demo rules](architecture.md) and wait for each dashboard refresh. Send 
 | Resume at 50 dB twice | Fresh, Calm, incident resolved |
 | 31 °C and 50 dB four times | New incident with heat as the reason |
 | 22 °C and 50 dB twice | Calm again |
+
+## 7. Test record
+
+Reset the simulation before each run. Copy this table into [issue #10](https://github.com/Flogrv/KennePulse/issues/10). Attach evidence for each pass and repeat any failed run after a fix.
+
+| Run | Date and tester | Commit | Steps 1–8 | Evidence and failures |
+|---|---|---|---|---|
+| 1 | | | | |
+| 2 | | | | |
+
+Also check that restarting the service preserves history, duplicate readings leave the last update time unchanged and a failed acknowledgement can be retried.

@@ -2,6 +2,8 @@
 
 **Can a carer identify and acknowledge one noisy kennel from a phone?** By 29 January, demonstrate the full sequence with three simulated kennels and no cloud or hardware dependency.
 
+[Software requirements](requirements.md) · [PDF](https://github.com/Flogrv/KennePulse/blob/main/deliverables/KennelPulse_CDC_January_2027.pdf) · [Detailed schedule](roadmap.md)
+
 ## Delivery plan
 
 ```mermaid
@@ -10,19 +12,21 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %d %b
     tickInterval 1week
-    section Inputs
-    Contract and fixtures       :crit, a, 2027-01-04, 2d
-    Simulation and UI fixtures  :b, 2027-01-06, 3d
-    section Integration
-    Ingestion and scoring       :crit, c, 2027-01-11, 3d
-    Live dashboard and history  :crit, d, 2027-01-14, 2d
-    Live status review          :milestone, m, 2027-01-15, 0d
-    section Response
-    Incident lifecycle          :crit, e, 2027-01-18, 3d
-    Mobile acknowledgement      :crit, f, 2027-01-21, 2d
-    section Release
-    Integration tests and fixes :g, 2027-01-25, 4d
-    Simulated demo              :milestone, h, 2027-01-29, 0d
+    section Preparation
+    1 · Set the sensor data format      :a, 2027-01-04, 2d
+    4 · Write the demo scenarios        :b, 2027-01-04, 2d
+    2 · Simulate three kennels          :c, 2027-01-06, 3d
+    3 · Build the phone dashboard       :d, 2027-01-06, 3d
+    section Live data
+    5 · Save and read sensor data       :e, 2027-01-11, 3d
+    6 · Set the alert rules             :f, 2027-01-11, 3d
+    7 · Show live readings and history  :g, 2027-01-14, 2d
+    section Alerts
+    8 · Save one incident per alert     :h, 2027-01-18, 3d
+    9 · Acknowledge alerts on the phone :i, 2027-01-21, 2d
+    section Demo
+    10 · Test and record the demo       :j, 2027-01-25, 5d
+    Presentation                        :milestone, k, 2027-01-29, 0d
 ```
 
 | Review | Evidence to show |

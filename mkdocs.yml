@@ -8,6 +8,7 @@ theme:
     accent: deep orange
 nav:
   - Technical follow-up: index.md
+  - Software requirements: requirements.md
   - January roadmap: roadmap.md
   - Architecture: architecture.md
   - Demo checklist: demo.md

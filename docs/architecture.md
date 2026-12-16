@@ -37,7 +37,7 @@ The simulator sends one event per kennel every five seconds. Require a known ken
 
 These are synthetic test parameters. They have no clinical validation. Motion is displayed and recorded for later analysis.
 
-- Set a fixed noise reference per fictional dog. For Rex use 50 dB. Flag noise at least 15 dB above reference or simulated temperature at least 30 °C. Record which condition triggered the flag.
+- Set a fixed noise reference per fictional dog. Use 45 dB for Luna in kennel 11, 50 dB for Rex in 12 and 55 dB for Milo in 13. Flag noise at least 15 dB above reference or simulated temperature at least 30 °C. Record which condition triggered the flag.
 - Start at Calm on a normal reading. Two consecutive flagged samples produce Watch and four produce Alert. Open one incident on entering Alert. Repeated flags keep the same incident.
 - Acknowledgement records a staff action. It leaves the score unchanged. Two consecutive unflagged readings restore Calm and resolve any open incident. A new episode gets a new ID.
 - Before first data show Pending. After 15 seconds without accepted data show Stale over the last known state, reset consecutive counters and keep any incident open. Resume counting with the next fresh reading. If polling fails, show Disconnected across the dashboard.
