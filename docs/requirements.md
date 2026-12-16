@@ -4,7 +4,7 @@ January 2027 · Technical follow-up · Epitech Barcelona · TEK04
 
 ## What the carer needs
 
-A carer looking after several kennels needs to know which dog to check first. On 29 January, Node-RED will simulate three kennels and a carer will follow them in a React Native app.
+A carer looking after several kennels needs to know which dog to check first. On 21 January, Node-RED will simulate three kennels and a carer will follow them in a React Native app.
 
 ### The demonstration
 
@@ -78,35 +78,34 @@ Order readings by measurement time. Use server reception time to determine fresh
 
 ## January delivery plan
 
-Dates are inclusive. Each task number links to its action, data and expected result on GitHub.
+Complete the phone demo by 15 January. Reserve 18–20 January for rehearsal and recording. The deadline is Thursday 21 January 2027.
 
 | Dates | Task | Proposed lead | Needs |
 |---|---|---|---|
-| 4–5 Jan | [#1 Define the sensor JSON format](https://github.com/Flogrv/KennePulse/issues/1) | Florian | — |
-| 4–5 Jan | [#4 Write the Node-RED demo sequence](https://github.com/Flogrv/KennePulse/issues/4) | Theo | — |
-| 6–8 Jan | [#2 Simulate 3 kennels in Node-RED](https://github.com/Flogrv/KennePulse/issues/2) | Mattis | #1, #4 |
-| 6–8 Jan | [#3 Build the React Native dashboard](https://github.com/Flogrv/KennePulse/issues/3) | Yanis | #1 |
-| 11–13 Jan | [#5 Save and read kennel data](https://github.com/Flogrv/KennePulse/issues/5) | Florian | #1, #2 |
-| 11–13 Jan | [#6 Calculate Calm, Watch and Alert](https://github.com/Flogrv/KennePulse/issues/6) | Gabriel | #1, #4 |
-| 14–15 Jan | [#7 Show live data and dog history](https://github.com/Flogrv/KennePulse/issues/7) | Yanis + Florian | #3, #5, #6 |
-| 18–20 Jan | [#8 Save one incident per alert](https://github.com/Flogrv/KennePulse/issues/8) | Gabriel + Florian | #5, #6 |
-| 21–22 Jan | [#9 Acknowledge alerts in React Native](https://github.com/Flogrv/KennePulse/issues/9) | Yanis | #7, #8 |
-| 25–29 Jan | [#10 Record the Node-RED and app demo](https://github.com/Flogrv/KennePulse/issues/10) | Theo + team | #2, #7, #9 |
+| 4 Jan | [#1 Define the sensor JSON format](https://github.com/Flogrv/KennePulse/issues/1) | Florian | — |
+| 4 Jan | [#4 Write the Node-RED demo sequence](https://github.com/Flogrv/KennePulse/issues/4) | Theo | — |
+| 5–8 Jan | [#2 Simulate 3 kennels in Node-RED](https://github.com/Flogrv/KennePulse/issues/2) | Mattis | #1, #4 |
+| 5–8 Jan | [#3 Build the React Native dashboard](https://github.com/Flogrv/KennePulse/issues/3) | Yanis | #1 |
+| 5–8 Jan | [#5 Save and read kennel data](https://github.com/Flogrv/KennePulse/issues/5) | Florian | #1 |
+| 5–8 Jan | [#6 Calculate Calm, Watch and Alert](https://github.com/Flogrv/KennePulse/issues/6) | Gabriel | #1, #4 |
+| 11–13 Jan | [#7 Show live data and dog history](https://github.com/Flogrv/KennePulse/issues/7) | Yanis + Mattis | #2, #3, #5, #6 |
+| 11–13 Jan | [#8 Save one incident per alert](https://github.com/Flogrv/KennePulse/issues/8) | Gabriel + Florian | #5, #6 |
+| 14–15 Jan | [#9 Acknowledge alerts in React Native](https://github.com/Flogrv/KennePulse/issues/9) | Yanis | #7, #8 |
+| 18–21 Jan | [#10 Record the Node-RED and app demo](https://github.com/Flogrv/KennePulse/issues/10) | Theo + team | #2, #7, #9 |
 
-### Final rehearsal
+### Final rehearsal and delivery
 
-**25–26 Jan** · Open the app and start Node-RED with a fresh API database.<br>
-**27–28 Jan** · Complete two runs and save the results.<br>
-**29 Jan** · Present the demo and hand over a two-minute recording labelled Simulation.
+**18 Jan** · Rehearse on the presentation network and fix any issues.<br>
+**19 Jan** · Run the eight steps twice with fresh databases. Save both run sheets.<br>
+**20 Jan** · Record the two-minute simulation and check the submission files.<br>
+**21 Jan** · Present the demo and submit the code, recording and run sheets.
 
-### Optional work
+### Backlog after delivery
 
 | Dates | Task | Proposed lead | Needs |
 |---|---|---|---|
-| 28–29 Jan | [#11 Show Rex to his owner](https://github.com/Flogrv/KennePulse/issues/11) | Yanis | #7 |
-| 28–29 Jan | [#12 Compare MQTT and HTTP readings](https://github.com/Flogrv/KennePulse/issues/12) | Florian + Mattis | #5, #8 |
-
-Only start optional work after the first successful rehearsal.
+| Backlog | [#11 Show Rex to his owner](https://github.com/Flogrv/KennePulse/issues/11) | Yanis | #7 |
+| Backlog | [#12 Compare MQTT and HTTP readings](https://github.com/Flogrv/KennePulse/issues/12) | Florian + Mattis | #5, #8 |
 
 ## Acceptance test
 

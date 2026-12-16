@@ -21,6 +21,8 @@ Start at 0 seconds. Node-RED sends one JSON object per active kennel every 5 sec
 
 ## Run sheet
 
+Rehearse on 18 January. Save both runs on 19 January, record the video on 20 January and present the tested version on Thursday 21 January 2027.
+
 Expect 65 accepted readings per run. Luna and Milo each send 23 and Rex sends 19. Record the flow in Node-RED and the phone screen together. Label the recording **Simulation**.
 
 | Run | Date and tester | Commit | Readings | Two resolved incidents | Recording |

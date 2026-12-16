@@ -41,7 +41,7 @@
   \coordinate (R) at ([xshift=-18mm,yshift=19mm]current page.south east);
   \draw[#1,line width=.45pt] (L)--(R);
   \node[anchor=north west,inner sep=0pt,font=\small] at ([yshift=-3mm]L)
-   {Software requirements\enspace /\enspace v1.0\enspace /\enspace 16 Dec 2026};
+   {Software requirements\enspace /\enspace v1.1\enspace /\enspace 16 Dec 2026};
   \node[anchor=north east,inner sep=0pt,font=\bfseries\small] at ([yshift=-3mm]R)
    {0\thepage\quad /\quad 05};
  \end{tikzpicture}\par}
@@ -71,7 +71,7 @@
 \smallcap{JANUARY 2027\quad /\quad TECHNICAL FOLLOW-UP}\par\vspace{2mm}
 {\display\fontsize{37}{41}\selectfont\color{sun}Software requirements\par}
 \vspace{4mm}
-\lead{A carer looking after several kennels needs to know which dog to check first. On 29 January, Node-RED will simulate three kennels and a carer will follow them in a React Native app.}
+\lead{A carer looking after several kennels needs to know which dog to check first. On 21 January, Node-RED will simulate three kennels and a carer will follow them in a React Native app.}
 
 \par\vspace{2mm}\sub{\color{sun}Kennel 12\enspace /\enspace Rex}
 The sound level rises in Rex’s kennel while the two other dogs stay quiet.
@@ -158,37 +158,37 @@ Carer taps Acknowledge & Save the time once. Only two normal readings close the 
 \sub{Data quality and privacy}
 \par\vspace{1.5mm}Order readings by measurement time. Use server reception time to determine freshness. Store sound levels only, with no audio, owner details or real animal data.
 \chapterpage{03}{ROADMAP}{January delivery plan}
-\lead{Dates are inclusive. Each task number links to its action, data and expected result on GitHub.}
+\lead{Complete the phone demo by 15 January. Reserve 18–20 January for rehearsal and recording. The deadline is Thursday 21 January 2027.}
 
 \par\vspace{3mm}{\compact
 \begin{tabularx}{\linewidth}{B{24mm}YP{36mm}P{25mm}}
 \stripe \thd{Dates} & \thd{Task} & \thd{Proposed lead} & \thd{Needs}\tabularnewline\noalign{\vskip 1.8mm}
-4–5 Jan & \issue{1}{Define the sensor JSON format} & Florian & —\rowend
-4–5 Jan & \issue{4}{Write the Node-RED demo sequence} & Theo & —\rowend
-6–8 Jan & \issue{2}{Simulate 3 kennels in Node-RED} & Mattis & \#1, \#4\rowend
-6–8 Jan & \issue{3}{Build the React Native dashboard} & Yanis & \#1\rowend
-11–13 Jan & \issue{5}{Save and read kennel data} & Florian & \#1, \#2\rowend
-11–13 Jan & \issue{6}{Calculate Calm, Watch and Alert} & Gabriel & \#1, \#4\rowend
-14–15 Jan & \issue{7}{Show live data and dog history} & Yanis + Florian & \#3, \#5, \#6\rowend
-18–20 Jan & \issue{8}{Save one incident per alert} & Gabriel + Florian & \#5, \#6\rowend
-21–22 Jan & \issue{9}{Acknowledge alerts in React Native} & Yanis & \#7, \#8\rowend
-25–29 Jan & \issue{10}{Record the Node-RED and app demo} & Theo + team & \#2, \#7, \#9\rowend
+4 Jan & \issue{1}{Define the sensor JSON format} & Florian & —\rowend
+4 Jan & \issue{4}{Write the Node-RED demo sequence} & Theo & —\rowend
+5–8 Jan & \issue{2}{Simulate 3 kennels in Node-RED} & Mattis & \#1, \#4\rowend
+5–8 Jan & \issue{3}{Build the React Native dashboard} & Yanis & \#1\rowend
+5–8 Jan & \issue{5}{Save and read kennel data} & Florian & \#1\rowend
+5–8 Jan & \issue{6}{Calculate Calm, Watch and Alert} & Gabriel & \#1, \#4\rowend
+11–13 Jan & \issue{7}{Show live data and dog history} & Yanis + Mattis & \#2, \#3, \#5, \#6\rowend
+11–13 Jan & \issue{8}{Save one incident per alert} & Gabriel + Florian & \#5, \#6\rowend
+14–15 Jan & \issue{9}{Acknowledge alerts in React Native} & Yanis & \#7, \#8\rowend
+18–21 Jan & \issue{10}{Record the Node-RED and app demo} & Theo + team & \#2, \#7, \#9\rowend
 \end{tabularx}\par}
 
-\sub{Final rehearsal}
-\par\vspace{1.5mm}\textbf{25–26 Jan} · Open the app and start Node-RED with a fresh API database.\\
-\textbf{27–28 Jan} · Complete two runs and save the results.\\
-\textbf{29 Jan} · Present the demo and hand over a two-minute recording labelled Simulation.
+\sub{Final rehearsal and delivery}
+\par\vspace{1.5mm}\textbf{18 Jan} · Rehearse on the presentation network and fix any issues.\\
+\textbf{19 Jan} · Run the eight steps twice with fresh databases. Save both run sheets.\\
+\textbf{20 Jan} · Record the two-minute simulation and check the submission files.\\
+\textbf{21 Jan} · Present the demo and submit the code, recording and run sheets.
 
-\sub{Optional work}
+\sub{Backlog after delivery}
 
 \par\vspace{3mm}{\compact
 \begin{tabularx}{\linewidth}{B{24mm}YP{36mm}P{25mm}}
 \stripe \thd{Dates} & \thd{Task} & \thd{Proposed lead} & \thd{Needs}\tabularnewline\noalign{\vskip 1.8mm}
-28–29 Jan & \issue{11}{Show Rex to his owner} & Yanis & \#7\rowend
-28–29 Jan & \issue{12}{Compare MQTT and HTTP readings} & Florian + Mattis & \#5, \#8\rowend
+Backlog & \issue{11}{Show Rex to his owner} & Yanis & \#7\rowend
+Backlog & \issue{12}{Compare MQTT and HTTP readings} & Florian + Mattis & \#5, \#8\rowend
 \end{tabularx}\par}
-\par\vspace{1.5mm}Only start optional work after the first successful rehearsal.
 \chapterpage{04}{SIGN-OFF}{Acceptance test}
 \lead{Start the Node-RED flow with all three dogs at 22~°C. Only Rex changes. Each step uses the same 5-second clock. Check results on the next app refresh.}
 

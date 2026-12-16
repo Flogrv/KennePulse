@@ -1,8 +1,10 @@
 # KennelPulse
 
-Dog welfare monitoring for shelters and boarding kennels. The January 2027 demo pairs Node-RED on a laptop with a React Native app on a phone. The first local prototype replays sensor readings and calculates alerts in a terminal.
+Dog welfare monitoring for shelters and boarding kennels. The 21 January 2027 demo pairs Node-RED on a laptop with a React Native app on a phone. The first local prototype replays sensor readings and calculates alerts in a terminal.
 
 [Technical follow-up](docs/index.md) · [Roadmap](docs/roadmap.md) · [Architecture](docs/architecture.md) · [Demo checks](docs/demo.md) · [GitHub milestone](https://github.com/Flogrv/KennePulse/milestone/1)
+
+**Deadline · Thursday 21 January 2027.** Finish the complete phone demo by 15 January, rehearse on 18 January, save two test runs on 19 January and record the video on 20 January.
 
 ## Run the Node-RED demo
 
