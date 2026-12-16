@@ -1,0 +1,22 @@
+site_name: KennelPulse
+repo_url: https://github.com/Flogrv/KennePulse
+theme:
+  name: material
+  font: false
+  palette:
+    primary: teal
+    accent: deep orange
+nav:
+  - Technical follow-up: index.md
+  - January roadmap: roadmap.md
+  - Architecture: architecture.md
+  - Demo checklist: demo.md
+exclude_docs: |
+  *.pdf
+markdown_extensions:
+  - pymdownx.tasklist
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
